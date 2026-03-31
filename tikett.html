@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservasi Wisata Gunung Bromo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff7e00, #ffcc00);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #ff7e00;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+        .row div {
+            flex: 1;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff7e00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #e56700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Form Reservasi Gunung Bromo</h2>
+
+    <form>
+
+        <!-- Hidden ID -->
+        <input type="hidden" name="id_partner" value="BROMO2026">
+
+        <!-- PIN -->
+        <label>PIN Akses (6 Digit)</label>
+        <input type="password" name="pin" pattern="[0-9]{6}" placeholder="Masukkan 6 digit" required>
+
+        <!-- Lokasi Penjemputan -->
+        <label>Lokasi Penjemputan</label>
+        <select required>
+            <option value="">Pilih Provinsi</option>
+            <option>Jawa Timur</option>
+            <option>Jawa Tengah</option>
+        </select>
+
+        <select required>
+            <option value="">Pilih Kota</option>
+            <option>Malang</option>
+            <option>Surabaya</option>
+            <option>Probolinggo</option>
+        </select>
+
+        <select required>
+            <option value="">Meeting Point</option>
+            <option>Stasiun Malang</option>
+            <option>Bandara Juanda</option>
+            <option>Terminal Probolinggo</option>
+        </select>
+
+        <!-- Pencarian Paket -->
+        <label>Cari Destinasi</label>
+        <input type="search" placeholder="Contoh: Gunung Bromo Sunrise">
+
+        <!-- Tanggal & Waktu -->
+        <div class="row">
+            <div>
+                <label>Tanggal Berangkat</label>
+                <input type="date" required>
+            </div>
+            <div>
+                <label>Jam Kumpul</label>
+                <input type="time" required>
+            </div>
+        </div>
+
+        <!-- Kapasitas -->
+        <label>Jumlah Peserta (1-20 orang)</label>
+        <input type="number" min="1" max="20" required>
+
+        <!-- Media Sosial -->
+        <label>Link Media Sosial</label>
+        <input type="url" placeholder="https://instagram.com/username" required>
+
+        <!-- Warna Kaos -->
+        <label>Warna Kaos Grup</label>
+        <input type="color">
+
+        <!-- Metode Pembayaran -->
+        <label>Metode Pembayaran</label><br>
+        <input type="radio" name="bayar" value="full" required> Full Payment<br>
+        <input type="radio" name="bayar" value="dp"> DP 50%
+
+        <br><br>
+
+        <!-- Fasilitas -->
+        <label>Fasilitas Tambahan</label><br>
+        <input type="checkbox"> Asuransi Perjalanan<br>
+        <input type="checkbox"> Sewa Kamera<br>
+        <input type="checkbox"> Dinner Romantis
+
+        <br><br>
+
+        <!-- Upload -->
+        <label>Upload KTP / Paspor</label>
+        <input type="file" required>
+
+        <br><br>
+
+        <button type="submit">Pesan Sekarang</button>
+
+    </form>
+</div>
+
+</body>
+</html>
